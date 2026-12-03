@@ -2,8 +2,8 @@
   title: Heatmap Dashboard
   layout: grid
   rows:
-  - elements: [Order Status Heatmap]
-    height: 450
+  - elements: [Order Status Heatmap, Order Location Heatmap]
+    height: 500
   elements:
   - name: Order Status Heatmap
     title: Order Status Heatmap
@@ -17,7 +17,10 @@
     column_limit: 50
     total: false
     row_total: false
-    listen: {}
+    listen:
+      Date: order_items.created_date
+      State: users.state
+      City: users.city
     note_state: collapsed
     note_display: hover
     note_text: A heatmap of order statuses over time.
@@ -81,3 +84,72 @@
         italic: false, strikethrough: false, fields: [order_items.order_item_count]}]
     conditional_formatting_include_totals: false
     conditional_formatting_include_nulls: false
+  - name: Order Location Heatmap
+    title: Order Location Heatmap
+    model: training_ecommerce
+    explore: order_items
+    type: looker_google_map
+    fields: [users.location, order_items.order_item_count]
+    sorts: [order_items.order_item_count desc]
+    limit: 500
+    listen:
+      Date: order_items.created_date
+      State: users.state
+      City: users.city
+    map_plot_mode: automagic_heatmap
+    heatmap_gridlines: false
+    heatmap_gridlines_empty: false
+    heatmap_opacity: 0.6
+    show_region_field: true
+    draw_map_labels_above_data: true
+    map_tile_provider: light
+    map_position: fit_data
+    map_pannable: true
+    map_zoomable: true
+    map_marker_type: circle
+    map_marker_icon_name: default
+    map_marker_radius_mode: proportional_value
+    map_marker_units: pixels
+    map_marker_radius_max: 10
+    map_marker_proportional_scale_type: linear
+    map_marker_color_mode: fixed
+    show_legend: true
+    quantize_map_value_colors: false
+    reverse_map_value_colors: false
+    map_scale_indicator: 'off'
+    defaults_version: 1
+  filters:
+  - name: Date
+    title: Date
+    type: date_filter
+    allow_multiple_values: true
+    required: false
+    ui_config:
+      type: advanced
+      display: popover
+  - name: State
+    title: State
+    type: field_filter
+    default_value: ''
+    allow_multiple_values: true
+    required: false
+    ui_config:
+      type: advanced
+      display: popover
+    model: training_ecommerce
+    explore: order_items
+    listens_to_filters: []
+    field: users.state
+  - name: City
+    title: City
+    type: field_filter
+    default_value: ''
+    allow_multiple_values: true
+    required: false
+    ui_config:
+      type: advanced
+      display: popover
+    model: training_ecommerce
+    explore: order_items
+    listens_to_filters: [State]
+    field: users.city

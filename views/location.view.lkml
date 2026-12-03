@@ -32,4 +32,10 @@ view: location {
     type: number
     sql: ${TABLE}.longitude ;;
   }
+
+  dimension: location {
+    type: location
+    sql_latitude: ${latitude} ;;
+    sql_longitude: ${longitude} ;;
+  }
 }

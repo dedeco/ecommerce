@@ -74,3 +74,32 @@ This branch demonstrates a **Rich Application** combining both the **Looker API*
     *   On load, the app will call the local backend endpoint `/api/brands`. The backend will query Looker API for distinct brands in the `order_items` explore and return them.
     *   A **custom HTML dropdown** will populate with these brands dynamically.
     *   Selecting a brand from the dropdown will send a message via the Embed SDK to filter the embedded `business_pulse` dashboard by that brand and refresh it.
+
+
+## Looker Integration & Embedding Tutorials
+
+We are implementing a step-by-step guide for Looker API and Embedding.
+
+### Step 1: Looker API (Pure SDK)
+*   **Branch:** `embed-step01-api`
+*   **Description:** Demonstrates how to authenticate with Looker API using the Python SDK and run queries programmatically.
+*   **Key Files:**
+    *   `looker_api_demo.py`: Python script to run a query.
+    *   `looker.ini.example`: Template for API credentials.
+
+#### How to run the API Demo:
+
+1.  **Install the Looker SDK:**
+    ```bash
+    pip install looker-sdk
+    ```
+2.  **Configure Credentials:**
+    Copy `looker.ini.example` to `looker.ini` and fill in your Looker Service Account API keys (generated via Looker Admin -> Users -> Service Accounts):
+    ```bash
+    cp embed_demo/looker.ini.example embed_demo/looker.ini
+    ```
+3.  **Run the script:**
+    ```bash
+    cd embed_demo
+    python3 looker_api_demo.py
+    ```

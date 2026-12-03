@@ -9,7 +9,7 @@
     title: Order Status Heatmap
     model: training_ecommerce
     explore: order_items
-    type: looker_heatmap
+    type: looker_grid
     fields: [order_items.created_date, order_items.status, order_items.order_item_count]
     pivots: [order_items.status]
     sorts: [order_items.created_date desc]
@@ -74,6 +74,10 @@
     comparison_type: value
     comparison_reverse_colors: false
     show_comparison_label: true
-    enable_conditional_formatting: false
+    enable_conditional_formatting: true
+    conditional_formatting: [{type: along a scale..., value: !!null '', background_color: !!null '',
+        font_color: !!null '', color_application: {collection_id: 181b0404-5347-43ab-8246-133d1055b2f1,
+          palette_id: 2f5b3631-5730-42e9-938a-b461b077334c, options: {steps: 5}}, bold: false,
+        italic: false, strikethrough: false, fields: [order_items.order_item_count]}]
     conditional_formatting_include_totals: false
     conditional_formatting_include_nulls: false

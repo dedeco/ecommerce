@@ -1,6 +1,9 @@
 - dashboard: heatmap_dashboard
   title: Heatmap Dashboard
   layout: grid
+  rows:
+  - elements: [Order Status Heatmap]
+    height: 450
   elements:
   - name: Order Status Heatmap
     title: Order Status Heatmap
